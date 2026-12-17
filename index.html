@@ -147,18 +147,36 @@
   hr.rule{border:0;border-top:1px solid var(--line);margin:0}
 
   /* Abas por assunto */
-  .tabs{position:sticky;top:0;z-index:20;background:#fff;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 12px;border-bottom:1px solid var(--line);margin-bottom:26px}
-  .tab{min-height:48px;padding:10px 18px;border-radius:999px;cursor:pointer;border:1.5px solid #b9c4d1;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:700}
+  .cabecalho{position:sticky;top:0;z-index:20;background:#fff;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+  .tabs{display:contents}
+  .tab{min-height:48px;padding:10px 14px;border-radius:999px;cursor:pointer;border:1.5px solid #b9c4d1;background:#fff;color:var(--ink);font:inherit;font-size:15.5px;font-weight:700}
   .tab:hover{border-color:var(--ink)}
   .tab[aria-selected="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
-  .tab:focus-visible{outline:3px solid var(--blue-soft);outline-offset:2px}
+  .tab:focus-visible,.erro-btn:focus-visible{outline:3px solid var(--blue-soft);outline-offset:2px}
+  .erro-btn{margin-left:auto;min-height:48px;padding:10px 16px;border-radius:999px;cursor:pointer;border:1.5px solid var(--red);background:var(--red);color:#fff;font:inherit;font-size:15.5px;font-weight:800;white-space:nowrap}
+  .erro-btn:hover{background:#a50d26;border-color:#a50d26}
   .panel[hidden]{display:none}
   .panel>section:first-child{margin-top:0}
-  @media(max-width:560px){.tab{flex:1 1 30%;padding:10px 8px;font-size:15px}}
+  @media(max-width:560px){
+    .tab{flex:1 1 calc(25% - 6px);padding:8px 4px;font-size:14px;line-height:1.25}
+    .erro-btn{flex:2 1 calc(50% - 6px);margin-left:0;padding:8px 6px;font-size:14.5px}
+  }
+
+  /* Painel "Achou um erro?" */
+  .erro-dialog{border:0;border-radius:18px;padding:24px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;color:var(--ink);font:inherit}
+  .erro-dialog::backdrop{background:rgba(16,24,32,.55)}
+  .erro-dialog h2{font-size:26px;margin-bottom:8px}
+  .erro-frame{display:block;width:100%;height:min(520px,58dvh);border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:14px}
+  .erro-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .erro-enviar{flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+  .erro-enviar:hover{background:#a50d26}
+  .erro-cancelar{min-height:50px;padding:11px 18px;border-radius:12px;border:1.5px solid #b9c4d1;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .erro-cancelar:hover{border-color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
+  <header class="cabecalho">
   <nav class="tabs" role="tablist" aria-label="Assuntos do Radar de Ijuí">
     <button type="button" class="tab" role="tab" id="tab-inicio" aria-controls="panel-inicio" aria-selected="true" data-aba="inicio">Início</button>
     <button type="button" class="tab" role="tab" id="tab-pedidos" aria-controls="panel-pedidos" aria-selected="false" data-aba="pedidos">Pedidos</button>
@@ -167,6 +185,18 @@
     <button type="button" class="tab" role="tab" id="tab-salario-diarias" aria-controls="panel-salario-diarias" aria-selected="false" data-aba="salario-diarias">Salário e diárias</button>
     <button type="button" class="tab" role="tab" id="tab-fontes" aria-controls="panel-fontes" aria-selected="false" data-aba="fontes">Fontes</button>
   </nav>
+  <button type="button" class="erro-btn" id="erro-abrir" aria-haspopup="dialog">Achou um erro?</button>
+  </header>
+
+  <dialog class="erro-dialog" id="erro-dialog" aria-labelledby="erro-titulo">
+    <h2 id="erro-titulo">Achou um erro?</h2>
+    <p>Conte no formulário abaixo qual dado está errado e, se puder, onde você conferiu. <strong>O aviso vai só para o responsável pelo site</strong> — não fica público e não precisa de conta para enviar.</p>
+    <iframe class="erro-frame" id="erro-frame" title="Formulário para avisar um erro no Radar de Ijuí" data-src="https://docs.google.com/forms/d/e/1FAIpQLSea3ntJ31qxqhkUXqUc_hS2ZL5LeJnUm963khuGrPFyFuOUvw/viewform?embedded=true"></iframe>
+    <div class="erro-acoes">
+      <a class="erro-enviar" href="https://docs.google.com/forms/d/e/1FAIpQLSea3ntJ31qxqhkUXqUc_hS2ZL5LeJnUm963khuGrPFyFuOUvw/viewform" target="_blank" rel="noopener">Abrir o formulário em nova aba</a>
+      <button type="button" class="erro-cancelar" id="erro-fechar">Fechar</button>
+    </div>
+  </dialog>
 
   <div class="panel" role="tabpanel" id="panel-inicio" aria-labelledby="tab-inicio">
 
@@ -883,6 +913,25 @@ window.__iniciarPedidos();
 
   var inicial = (location.hash || "").replace("#", "");
   ativar(apelidos[inicial] || inicial || "inicio", false);
+})();
+</script>
+
+<script>
+(function(){
+  var abrir = document.getElementById("erro-abrir");
+  var dialog = document.getElementById("erro-dialog");
+  var fechar = document.getElementById("erro-fechar");
+  var frame = document.getElementById("erro-frame");
+  if (!abrir || !dialog) return;
+  abrir.addEventListener("click", function(){
+    if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.getAttribute("data-src"));
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+  });
+  if (fechar) fechar.addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("click", function(ev){
+    if (ev.target === dialog) dialog.close();
+  });
 })();
 </script>
 </body>
