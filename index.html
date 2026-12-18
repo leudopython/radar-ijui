@@ -122,6 +122,33 @@
   .ht-barra .trab{background:var(--blue)} .ht-barra .hom{background:var(--red)}
   .legenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;margin-top:10px}
   .legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+  section[id]{scroll-margin-top:132px}
+  /* Homenagem ou trabalho? — cartões por grupo (Início) */
+  .grupo-barra{display:flex;height:18px;border-radius:99px;overflow:hidden;background:var(--soft);margin:18px 0 6px}
+  .grupo-barra span{display:block;height:100%}
+  .grupo-barra .g-pedidos{background:var(--blue)} .grupo-barra .g-perguntas{background:#c2510a}
+  .grupo-barra .g-projetos{background:var(--green)} .grupo-barra .g-homenagens{background:var(--red)}
+  .grupo-barra .g-tramite{background:#9aa7b4}
+  .grupos{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:700px){.grupos{grid-template-columns:1fr 1fr}}
+  .grupo{border-radius:20px;padding:20px;text-decoration:none;color:var(--ink);display:block}
+  .grupo .icone{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:#fff;margin-bottom:12px}
+  .grupo .icone svg{width:28px;height:28px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .grupo .qtd{display:block;font-size:clamp(42px,9vw,56px);line-height:1;font-weight:900;letter-spacing:-.02em}
+  .grupo .nome-g{display:block;font-size:20px;font-weight:800;line-height:1.3;margin-top:8px}
+  .grupo .nome-g span{font-weight:500;color:var(--muted)}
+  .grupo p{margin:10px 0 0;font-size:16px}
+  .grupo .ver{display:inline-block;margin-top:14px;font-weight:800;font-size:16.5px}
+  .grupo:hover .ver{text-decoration:underline;text-underline-offset:3px}
+  .grupo:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .grupo.pedidos-g{background:var(--blue-soft)} .grupo.pedidos-g .qtd,.grupo.pedidos-g .ver{color:var(--blue)} .grupo.pedidos-g .icone svg{stroke:var(--blue)}
+  .grupo.perguntas-g{background:#fdf0e2} .grupo.perguntas-g .qtd,.grupo.perguntas-g .ver{color:#b44a08} .grupo.perguntas-g .icone svg{stroke:#b44a08}
+  .grupo.projetos-g{background:var(--green-soft)} .grupo.projetos-g .qtd,.grupo.projetos-g .ver{color:var(--green)} .grupo.projetos-g .icone svg{stroke:var(--green)}
+  .grupo.homenagens-g{background:var(--red-soft)} .grupo.homenagens-g .qtd,.grupo.homenagens-g .ver{color:var(--red)} .grupo.homenagens-g .icone svg{stroke:var(--red)}
+  .grupo.tramite-g{background:var(--soft);margin-top:12px}
+  .grupo.tramite-g .qtd{color:var(--muted);font-size:clamp(32px,7vw,42px)}
+  .grupo.tramite-g .ver{color:var(--ink)}
+  @media(min-width:700px){.grupo.tramite-g{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:center}.grupo.tramite-g .ver{margin-top:8px}}
   .pv-tools{display:grid;gap:12px;margin:16px 0 6px}
   @media(min-width:700px){.pv-tools{grid-template-columns:1fr 1fr;align-items:end}}
   .pv-tabs{display:flex;flex-wrap:wrap;gap:8px}
@@ -224,6 +251,52 @@
     <a class="num green" href="#presenca-votos"><b>90</b><span>sessões ordinárias somadas em 2025–2026 — presença e votos por vereador</span></a>
   </div>
   <p class="small" style="margin-top:10px">Toque num número para abrir a fonte oficial dele ou abrir a aba correspondente desta página.</p>
+
+  <section aria-labelledby="grupos-titulo">
+    <p class="kicker">O trabalho da Câmara</p>
+    <h2 id="grupos-titulo">Homenagem ou trabalho?</h2>
+    <p>São <strong>6.666 proposições em 2025–2026</strong>, no relatório oficial da consulta pública da Câmara (Città) baixado em 13/12/2026, separadas pela mesma regra para todos. Toque num grupo para ver o detalhe.</p>
+    <div class="grupo-barra" role="img" aria-label="Proporção das 6.666 proposições de 2025 a 2026: 2.061 pedidos de melhoria nos bairros, 574 perguntas e cobranças, 1.099 projetos e emendas, 751 homenagens e 2.181 registros de tramitação"><span class="g-pedidos" style="width:30.9%"></span><span class="g-perguntas" style="width:8.6%"></span><span class="g-projetos" style="width:16.5%"></span><span class="g-homenagens" style="width:11.3%"></span><span class="g-tramite" style="width:32.7%"></span></div>
+    <div class="grupos">
+      <a class="grupo pedidos-g" href="#bairro">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <span class="qtd">2.061</span>
+        <span class="nome-g">Pedidos de melhoria nos bairros <span>em 2025–2026 · 31% de tudo</span></span>
+        <p>Tapar buraco, podar árvore, trocar lâmpada, pintar lombada. São os Pedidos de Providência: um pedido à Prefeitura, que decide se faz — <strong>pedido não é obra feita</strong>.</p>
+        <span class="ver">Ver todos, por bairro e rua →</span>
+      </a>
+      <a class="grupo perguntas-g" href="#homenagem-vereador">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12v1.4"/><circle cx="12" cy="16.6" r=".4"/></svg></span>
+        <span class="qtd">574</span>
+        <span class="nome-g">Perguntas e cobranças <span>em 2025–2026 · 9% de tudo</span></span>
+        <p>Requerimentos (381) e pedidos de informação (193): pedidos de explicação à Prefeitura e apelos a outros órgãos, como o governo do estado.</p>
+        <span class="ver">Ver na contagem por vereador →</span>
+      </a>
+      <a class="grupo projetos-g" href="#homenagem-vereador">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>
+        <span class="qtd">1.099</span>
+        <span class="nome-g">Projetos e emendas <span>em 2025–2026 · 16% de tudo</span></span>
+        <p>Anteprojetos, projetos de lei e de resolução e emendas: as propostas que criam uma lei nova ou mudam uma que já existe.</p>
+        <span class="ver">Ver na contagem por vereador →</span>
+      </a>
+      <a class="grupo homenagens-g" href="#homenagem-vereador">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="5"/><path d="M8.8 9.8 6 3h4l2 4 2-4h4l-2.8 6.8"/></svg></span>
+        <span class="qtd">751</span>
+        <span class="nome-g">Homenagens <span>em 2025–2026 · 11% de tudo</span></span>
+        <p>Votos de congratulação e de pesar, moções de aplauso, título de cidadania, nome de rua e datas comemorativas.</p>
+        <span class="ver">Ver na contagem por vereador →</span>
+      </a>
+    </div>
+    <a class="grupo tramite-g" href="#homenagem-vereador">
+      <span class="qtd">2.181</span>
+      <span>
+        <span class="nome-g" style="margin-top:0">Registros de tramitação <span>em 2025–2026 · 33% de tudo</span></span>
+        <p>Pareceres de comissão, redações finais, orientações jurídicas, ofícios e pautas: é o caminho interno do papel dentro da Câmara, por isso fica fora dos quatro grupos acima.</p>
+        <span class="ver">Ver a regra de classificação →</span>
+      </span>
+    </a>
+    <p class="small" style="margin-top:12px">A conta fecha: 2.061 + 574 + 1.099 + 751 + 2.181 = 6.666. Os três primeiros grupos somam o <strong>trabalho (3.734)</strong>; homenagens são 751. A regra completa e a contagem vereador por vereador estão na aba Pedidos.</p>
+  </section>
   </div>
 
   <div class="panel" role="tabpanel" id="panel-pedidos" aria-labelledby="tab-pedidos" hidden>
@@ -271,9 +344,9 @@
     <div class="aviso-azul"><strong>Pedido repetido não prova que a Prefeitura ignorou:</strong> pode ser outro trecho da mesma rua, outro problema ou um problema que voltou depois de resolvido. E <strong>pedido não é obra feita</strong>: o status “Concluído” é o do sistema da Câmara — ele não informa se a Prefeitura executou o serviço. Leia os pedidos e tire sua conclusão.</div>
   </section>
 
-  <section aria-labelledby="homenagem-titulo">
+  <section id="homenagem-vereador" aria-labelledby="homenagem-titulo">
     <p class="kicker">O trabalho da Câmara</p>
-    <h2 id="homenagem-titulo">Homenagem ou trabalho?</h2>
+    <h2 id="homenagem-titulo">Homenagem ou trabalho, vereador por vereador</h2>
     <p>Cada uma das <strong>6.666 proposições</strong> de 2025–2026 do relatório oficial foi separada pela mesma regra, para todos, a partir do <strong>tipo</strong> e das <strong>palavras do texto oficial</strong>:</p>
     <ul>
       <li><strong>Trabalho (3.734)</strong> — Pedido de Providência, Requerimento, Pedido de Informação, Anteprojeto, Projeto de Lei/Resolução e Emendas (exceto denominação de rua/prédio e títulos).</li>
@@ -880,7 +953,7 @@ window.__iniciarPedidos();
   var paineis = {};
   abas.forEach(function(t){ paineis[t.getAttribute("data-aba")] = document.getElementById("panel-" + t.getAttribute("data-aba")); });
   // âncoras antigas apontam para a aba dona da seção
-  var apelidos = { "bairro": "pedidos" };
+  var apelidos = { "bairro": "pedidos", "homenagem-vereador": "pedidos", "presenca-votos": "presenca-votos" };
 
   function ativar(slug, rolar){
     if (!paineis[slug]) slug = "inicio";
@@ -913,12 +986,20 @@ window.__iniciarPedidos();
         var painel = el && el.closest ? el.closest(".panel") : null;
         if (painel) slug = painel.id.replace("panel-", "");
       }
-      if (slug){ ev.preventDefault(); ativar(slug, true); }
+      if (slug){
+        ev.preventDefault();
+        var destino = document.getElementById(alvo);
+        var rolarAteDestino = destino && !paineis[alvo];
+        ativar(slug, !rolarAteDestino);
+        if (rolarAteDestino) setTimeout(function(){ destino.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      }
     });
   });
 
   var inicial = (location.hash || "").replace("#", "");
   ativar(apelidos[inicial] || inicial || "inicio", false);
+  var destinoInicial = inicial && !paineis[inicial] ? document.getElementById(inicial) : null;
+  if (destinoInicial) setTimeout(function(){ destinoInicial.scrollIntoView({ block: "start" }); }, 60);
 })();
 </script>
 
