@@ -6,14 +6,15 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Radar de Ijuí</title>
+<meta name="description" content="Raio-X da Câmara de Ijuí-RS com dados oficiais: pedidos por bairro e rua, homenagem × trabalho, presença, votos, salário e diárias dos vereadores." />
 <style>
   *{box-sizing:border-box}
   :root{--ink:#14181d;--muted:#5b6774;--line:#dde3ea;--soft:#f2f5f8;--blue:#1457a6;--blue-soft:#e8f0fa;--red:#c8102e;--red-soft:#fdeef0;--green:#166b4a;--green-soft:#e7f4ee;--amber:#8a5a00;--amber-soft:#fdf3e0;--dark:#101820}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   main{max-width:920px;margin:0 auto;padding:28px 18px 56px}
-  h1{font-size:clamp(54px,14.5vw,104px);line-height:.92;margin:10px 0 18px;letter-spacing:-.035em;font-weight:900;text-transform:uppercase}
-  h1 .ijui{color:var(--red)}
+  .marca{font-size:clamp(54px,14.5vw,104px);line-height:.92;margin:10px 0 18px;letter-spacing:-.035em;font-weight:900;text-transform:uppercase}
+  .marca .ijui{color:var(--red)}
   .marca-linha{display:flex;align-items:center;gap:.14em}
   .marca-linha svg{width:.88em;height:.88em;flex:0 0 auto}
   h2{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
@@ -45,12 +46,12 @@
   .aviso{background:var(--amber-soft);border-radius:14px;padding:15px 17px;margin-top:14px}
   .aviso-azul{background:var(--blue-soft);border-radius:14px;padding:15px 17px;margin-top:14px}
   label{display:block;font-weight:700;margin-bottom:6px}
-  input[type="search"],select{width:100%;min-height:48px;font-size:17px;padding:10px 14px;border:1.5px solid #b9c4d1;border-radius:12px;background:#fff;color:var(--ink)}
-  input:focus,select:focus{outline:3px solid var(--blue-soft);border-color:var(--blue)}
+  input[type="search"],select{width:100%;min-height:48px;font-size:17px;padding:10px 14px;border:1.5px solid #6b7c8d;border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
   .tools{display:grid;gap:12px;margin:16px 0 6px}
   @media(min-width:700px){.tools{grid-template-columns:2fr 1fr 1fr}}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .chip{min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1.5px solid #b9c4d1;background:#fff;color:var(--ink);font-size:15.5px;font-weight:700}
+  .chip{min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1.5px solid #6b7c8d;background:#fff;color:var(--ink);font-size:15.5px;font-weight:700}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   #resultado{margin-top:12px;font-size:15px;color:var(--muted);min-height:1.4em}
   .cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
@@ -183,10 +184,10 @@
   /* Abas por assunto */
   .cabecalho{position:sticky;top:0;z-index:20;background:#fff;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
   .tabs{display:contents}
-  .tab{min-height:48px;padding:10px 14px;border-radius:999px;cursor:pointer;border:1.5px solid #b9c4d1;background:#fff;color:var(--ink);font:inherit;font-size:15.5px;font-weight:700}
+  .tab{min-height:48px;padding:10px 14px;border-radius:999px;cursor:pointer;border:1.5px solid #6b7c8d;background:#fff;color:var(--ink);font:inherit;font-size:15.5px;font-weight:700}
   .tab:hover{border-color:var(--ink)}
   .tab[aria-selected="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
-  .tab:focus-visible,.erro-btn:focus-visible{outline:3px solid var(--blue-soft);outline-offset:2px}
+  .tab:focus-visible,.erro-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .erro-btn{margin-left:auto;min-height:48px;padding:10px 16px;border-radius:999px;cursor:pointer;border:1.5px solid var(--red);background:var(--red);color:#fff;font:inherit;font-size:15.5px;font-weight:800;white-space:nowrap}
   .erro-btn:hover{background:#a50d26;border-color:#a50d26}
   .panel[hidden]{display:none}
@@ -204,12 +205,31 @@
   .erro-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
   .erro-enviar{flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
   .erro-enviar:hover{background:#a50d26}
-  .erro-cancelar{min-height:50px;padding:11px 18px;border-radius:12px;border:1.5px solid #b9c4d1;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .erro-cancelar{min-height:50px;padding:11px 18px;border-radius:12px;border:1.5px solid #6b7c8d;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
   .erro-cancelar:hover{border-color:var(--ink)}
+  /* Acessibilidade: foco visível em tudo que recebe teclado */
+  a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip-link{position:absolute;left:12px;top:-60px;z-index:50;background:var(--dark);color:#fff;font-weight:800;padding:12px 18px;border-radius:0 0 12px 12px;text-decoration:none}
+  .skip-link:focus{top:0}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  /* Privacidade, termos, cookies e acessibilidade (aba Fontes) */
+  .legal-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .legal-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #6b7c8d;border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none}
+  .legal-nav a:hover{border-color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .legal h3{font-size:21px;margin:28px 0 8px;scroll-margin-top:132px}
+  .legal ul{margin:0 0 12px;padding-left:22px}
+  .legal li{margin-bottom:7px}
+  .rodape{max-width:920px;margin:0 auto;padding:0 18px 40px}
+  .rodape .linha-rodape{border-top:1px solid var(--line);padding-top:16px;font-size:14.5px;color:var(--muted)}
+  .rodape nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+  .rodape nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 </style>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<h1 class="sr-only">Radar de Ijuí</h1>
+<main id="conteudo" tabindex="-1">
   <header class="cabecalho">
   <nav class="tabs" role="tablist" aria-label="Assuntos do Radar de Ijuí">
     <button type="button" class="tab" role="tab" id="tab-inicio" aria-controls="panel-inicio" aria-selected="true" data-aba="inicio">Início</button>
@@ -219,22 +239,23 @@
     <button type="button" class="tab" role="tab" id="tab-salario-diarias" aria-controls="panel-salario-diarias" aria-selected="false" data-aba="salario-diarias">Salário e diárias</button>
     <button type="button" class="tab" role="tab" id="tab-fontes" aria-controls="panel-fontes" aria-selected="false" data-aba="fontes">Fontes</button>
   </nav>
-  <button type="button" class="erro-btn" id="erro-abrir" aria-haspopup="dialog">Achou um erro?</button>
+  <button type="button" class="erro-btn" id="erro-abrir" aria-haspopup="dialog" aria-controls="erro-dialog">Achou um erro?</button>
   </header>
 
-  <dialog class="erro-dialog" id="erro-dialog" aria-labelledby="erro-titulo">
+  <dialog class="erro-dialog" id="erro-dialog" aria-labelledby="erro-titulo" aria-describedby="erro-desc" tabindex="-1">
     <h2 id="erro-titulo">Achou um erro?</h2>
-    <p>Conte no formulário abaixo qual dado está errado e, se puder, onde você conferiu. <strong>O aviso vai só para o responsável pelo site</strong> — não fica público e não precisa de conta para enviar.</p>
+    <p id="erro-desc">Conte no formulário abaixo qual dado está errado e, se puder, onde você conferiu. <strong>O aviso vai só para o responsável pelo site</strong> — não fica público e não precisa de conta para enviar.</p>
+    <p class="small">O formulário é do Google (Google Forms) e só é carregado quando você abre esta janela. Envie só o necessário para conferir o dado: <strong>nome e contato são opcionais</strong> — deixe só se quiser resposta. Não envie senhas nem documentos. Ao enviar, você concorda que o aviso seja usado apenas para conferir e, se for o caso, corrigir o dado. Detalhes na aba Fontes, em “Privacidade, termos de uso e cookies”.</p>
     <iframe class="erro-frame" id="erro-frame" title="Formulário para avisar um erro no Radar de Ijuí" data-src="https://docs.google.com/forms/d/e/1FAIpQLSea3ntJ31qxqhkUXqUc_hS2ZL5LeJnUm963khuGrPFyFuOUvw/viewform?embedded=true"></iframe>
     <div class="erro-acoes">
       <a class="erro-enviar" href="https://docs.google.com/forms/d/e/1FAIpQLSea3ntJ31qxqhkUXqUc_hS2ZL5LeJnUm963khuGrPFyFuOUvw/viewform" target="_blank" rel="noopener">Abrir o formulário em nova aba</a>
-      <button type="button" class="erro-cancelar" id="erro-fechar">Fechar</button>
+      <button type="button" class="erro-cancelar" id="erro-fechar" aria-label="Fechar a janela do formulário de aviso de erro">Fechar</button>
     </div>
   </dialog>
 
   <div class="panel" role="tabpanel" id="panel-inicio" aria-labelledby="tab-inicio">
 
-  <h1><span class="marca-linha"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="42" fill="none" stroke="#14181d" stroke-width="7"/><circle cx="50" cy="50" r="25" fill="none" stroke="#b9c4d1" stroke-width="5"/><path d="M50 50 L79 24" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#c8102e"/><circle cx="67" cy="64" r="5" fill="#14181d"/></svg><span>Radar</span></span><span class="marca-linha">de&nbsp;<span class="ijui">Ijuí</span></span></h1>
+  <p class="marca" aria-hidden="true"><span class="marca-linha"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="42" fill="none" stroke="#14181d" stroke-width="7"/><circle cx="50" cy="50" r="25" fill="none" stroke="#b9c4d1" stroke-width="5"/><path d="M50 50 L79 24" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#c8102e"/><circle cx="67" cy="64" r="5" fill="#14181d"/></svg><span>Radar</span></span><span class="marca-linha">de&nbsp;<span class="ijui">Ijuí</span></span></p>
   <p class="lede"><strong>Raio-X de Ijuí-RS.</strong> O que cada vereador fez desde a posse, contado com dados oficiais.</p>
 
   <div class="hero-num">
@@ -271,28 +292,28 @@
     <div class="grupo-barra" role="img" aria-label="Proporção das 6.666 proposições de 2025 a 2026: 2.061 pedidos de melhoria nos bairros, 574 perguntas e cobranças, 1.099 projetos e emendas, 751 homenagens e 2.181 registros de tramitação"><span class="g-pedidos" style="width:30.9%"></span><span class="g-perguntas" style="width:8.6%"></span><span class="g-projetos" style="width:16.5%"></span><span class="g-homenagens" style="width:11.3%"></span><span class="g-tramite" style="width:32.7%"></span></div>
     <div class="grupos">
       <a class="grupo pedidos-g" href="#bairro">
-        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
         <span class="qtd">2.061</span>
         <span class="nome-g">Pedidos de melhoria nos bairros <span>em 2025–2026 · 31% de tudo</span></span>
         <p>Tapar buraco, podar árvore, trocar lâmpada, pintar lombada. São os Pedidos de Providência: um pedido à Prefeitura, que decide se faz — <strong>pedido não é obra feita</strong>.</p>
         <span class="ver">Ver todos, por bairro e rua →</span>
       </a>
       <a class="grupo perguntas-g" href="#homenagem-vereador">
-        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12v1.4"/><circle cx="12" cy="16.6" r=".4"/></svg></span>
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12v1.4"/><circle cx="12" cy="16.6" r=".4"/></svg></span>
         <span class="qtd">574</span>
         <span class="nome-g">Perguntas e cobranças <span>em 2025–2026 · 9% de tudo</span></span>
         <p>Requerimentos (381) e pedidos de informação (193): pedidos de explicação à Prefeitura e apelos a outros órgãos, como o governo do estado.</p>
         <span class="ver">Ver na contagem por vereador →</span>
       </a>
       <a class="grupo projetos-g" href="#homenagem-vereador">
-        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>
         <span class="qtd">1.099</span>
         <span class="nome-g">Projetos e emendas <span>em 2025–2026 · 16% de tudo</span></span>
         <p>Anteprojetos, projetos de lei e de resolução e emendas: as propostas que criam uma lei nova ou mudam uma que já existe.</p>
         <span class="ver">Ver na contagem por vereador →</span>
       </a>
       <a class="grupo homenagens-g" href="#homenagem-vereador">
-        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="5"/><path d="M8.8 9.8 6 3h4l2 4 2-4h4l-2.8 6.8"/></svg></span>
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="5"/><path d="M8.8 9.8 6 3h4l2 4 2-4h4l-2.8 6.8"/></svg></span>
         <span class="qtd">751</span>
         <span class="nome-g">Homenagens <span>em 2025–2026 · 11% de tudo</span></span>
         <p>Votos de congratulação e de pesar, moções de aplauso, título de cidadania, nome de rua e datas comemorativas.</p>
@@ -318,7 +339,7 @@
     <p>Foram <strong>2.061 Pedidos de Providência</strong> protocolados em 2025 (1.290) e 2026 (771), baixados em 13/12/2026 do relatório oficial da <a href="https://cmijui.cittatec.com.br/citta/portal-legislativo/proposicoes/consulta" target="_blank" rel="noopener">consulta pública de proposições do portal legislativo (Città)</a>. Busque pelo nome do bairro, da rua, do vereador ou por uma palavra do pedido — cada resultado mostra número, autor, data, situação no sistema e o texto (ementa) do pedido.</p>
     <div class="aviso"><strong>Nem todo pedido cita o bairro.</strong> O bairro foi identificado no texto de <strong>1.009 dos 2.061 pedidos</strong> (49%). Nos outros, a ementa cita só a rua, um loteamento, uma estrada do interior ou nem isso. Por isso o ranking abaixo conta só os pedidos que citam o bairro — e a busca por rua ou palavra encontra também os demais. Bairro com poucos pedidos aqui não é, necessariamente, bairro esquecido: pode ser bairro pouco citado nas ementas.</div>
     <h3 style="margin-top:22px">Bairros mais citados nos pedidos (2025–2026)</h3>
-    <div class="chips"><button type="button" class="chip chip-bairro" data-bairro="Getúlio Vargas">Getúlio Vargas · 68</button><button type="button" class="chip chip-bairro" data-bairro="Industrial">Industrial · 54</button><button type="button" class="chip chip-bairro" data-bairro="Luiz Fogliatto">Luiz Fogliatto · 53</button><button type="button" class="chip chip-bairro" data-bairro="Burtet">Burtet · 47</button><button type="button" class="chip chip-bairro" data-bairro="Alvorada">Alvorada · 47</button><button type="button" class="chip chip-bairro" data-bairro="Glória">Glória · 45</button><button type="button" class="chip chip-bairro" data-bairro="Assis Brasil">Assis Brasil · 44</button><button type="button" class="chip chip-bairro" data-bairro="Progresso">Progresso · 41</button><button type="button" class="chip chip-bairro" data-bairro="Boa Vista">Boa Vista · 41</button><button type="button" class="chip chip-bairro" data-bairro="Thomé De Souza">Thomé De Souza · 39</button></div>
+    <div class="chips"><button type="button" class="chip chip-bairro" data-bairro="Getúlio Vargas" aria-label="Ver os pedidos que citam o bairro Getúlio Vargas (68 pedidos)">Getúlio Vargas · 68</button><button type="button" class="chip chip-bairro" data-bairro="Industrial" aria-label="Ver os pedidos que citam o bairro Industrial (54 pedidos)">Industrial · 54</button><button type="button" class="chip chip-bairro" data-bairro="Luiz Fogliatto" aria-label="Ver os pedidos que citam o bairro Luiz Fogliatto (53 pedidos)">Luiz Fogliatto · 53</button><button type="button" class="chip chip-bairro" data-bairro="Burtet" aria-label="Ver os pedidos que citam o bairro Burtet (47 pedidos)">Burtet · 47</button><button type="button" class="chip chip-bairro" data-bairro="Alvorada" aria-label="Ver os pedidos que citam o bairro Alvorada (47 pedidos)">Alvorada · 47</button><button type="button" class="chip chip-bairro" data-bairro="Glória" aria-label="Ver os pedidos que citam o bairro Glória (45 pedidos)">Glória · 45</button><button type="button" class="chip chip-bairro" data-bairro="Assis Brasil" aria-label="Ver os pedidos que citam o bairro Assis Brasil (44 pedidos)">Assis Brasil · 44</button><button type="button" class="chip chip-bairro" data-bairro="Progresso" aria-label="Ver os pedidos que citam o bairro Progresso (41 pedidos)">Progresso · 41</button><button type="button" class="chip chip-bairro" data-bairro="Boa Vista" aria-label="Ver os pedidos que citam o bairro Boa Vista (41 pedidos)">Boa Vista · 41</button><button type="button" class="chip chip-bairro" data-bairro="Thomé De Souza" aria-label="Ver os pedidos que citam o bairro Thomé De Souza (39 pedidos)">Thomé De Souza · 39</button></div>
     <div class="tools">
       <div>
         <label for="busca-pedido">Buscar por bairro, rua, vereador ou palavra</label>
@@ -352,7 +373,7 @@
     <p class="kicker">O cruzamento que o site da Câmara não mostra</p>
     <h2 id="problema-titulo">O problema que não some</h2>
     <p>Quando o mesmo pedido volta várias vezes para a mesma rua, é sinal de que o problema continua lá — ou de que a rua é grande e os problemas são vários. Estas são as ruas mais citadas nos 2.061 Pedidos de Providência de 2025–2026 (a rua foi identificada na ementa de 1.009 pedidos). Toque numa rua para abrir os pedidos dela um por um, na busca acima.</p>
-    <div class="rank"><button type="button" class="rank-row azul rua-btn" data-rua="Rua Benjamin Constant"><span class="nome-r">Rua Benjamin Constant</span><span class="qtd">10 pedidos</span><span class="barra"><i style="width:100%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Felipe Schroer"><span class="nome-r">Rua Felipe Schroer</span><span class="qtd">10 pedidos</span><span class="barra"><i style="width:100%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Dorival Marcos de Carvalho"><span class="nome-r">Rua Dorival Marcos de Carvalho</span><span class="qtd">10 pedidos</span><span class="barra"><i style="width:100%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Avenida São Luiz"><span class="nome-r">Avenida São Luiz</span><span class="qtd">9 pedidos</span><span class="barra"><i style="width:90%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Belém"><span class="nome-r">Rua Belém</span><span class="qtd">9 pedidos</span><span class="barra"><i style="width:90%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Mato Grosso"><span class="nome-r">Rua Mato Grosso</span><span class="qtd">8 pedidos</span><span class="barra"><i style="width:80%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Avenida Getúlio Vargas"><span class="nome-r">Avenida Getúlio Vargas</span><span class="qtd">8 pedidos</span><span class="barra"><i style="width:80%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Francisco Berenhauser"><span class="nome-r">Rua Francisco Berenhauser</span><span class="qtd">8 pedidos</span><span class="barra"><i style="width:80%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Carlos Zimpel"><span class="nome-r">Rua Carlos Zimpel</span><span class="qtd">7 pedidos</span><span class="barra"><i style="width:70%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Maceió"><span class="nome-r">Rua Maceió</span><span class="qtd">7 pedidos</span><span class="barra"><i style="width:70%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Paulo Klemann"><span class="nome-r">Rua Paulo Klemann</span><span class="qtd">7 pedidos</span><span class="barra"><i style="width:70%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Bento Gonçalves"><span class="nome-r">Rua Bento Gonçalves</span><span class="qtd">7 pedidos</span><span class="barra"><i style="width:70%"></i></span></button></div>
+    <div class="rank"><button type="button" class="rank-row azul rua-btn" data-rua="Rua Benjamin Constant" aria-label="Ver os 10 pedidos que citam Rua Benjamin Constant"><span class="nome-r">Rua Benjamin Constant</span><span class="qtd">10 pedidos</span><span class="barra"><i style="width:100%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Felipe Schroer" aria-label="Ver os 10 pedidos que citam Rua Felipe Schroer"><span class="nome-r">Rua Felipe Schroer</span><span class="qtd">10 pedidos</span><span class="barra"><i style="width:100%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Dorival Marcos de Carvalho" aria-label="Ver os 10 pedidos que citam Rua Dorival Marcos de Carvalho"><span class="nome-r">Rua Dorival Marcos de Carvalho</span><span class="qtd">10 pedidos</span><span class="barra"><i style="width:100%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Avenida São Luiz" aria-label="Ver os 9 pedidos que citam Avenida São Luiz"><span class="nome-r">Avenida São Luiz</span><span class="qtd">9 pedidos</span><span class="barra"><i style="width:90%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Belém" aria-label="Ver os 9 pedidos que citam Rua Belém"><span class="nome-r">Rua Belém</span><span class="qtd">9 pedidos</span><span class="barra"><i style="width:90%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Mato Grosso" aria-label="Ver os 8 pedidos que citam Rua Mato Grosso"><span class="nome-r">Rua Mato Grosso</span><span class="qtd">8 pedidos</span><span class="barra"><i style="width:80%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Avenida Getúlio Vargas" aria-label="Ver os 8 pedidos que citam Avenida Getúlio Vargas"><span class="nome-r">Avenida Getúlio Vargas</span><span class="qtd">8 pedidos</span><span class="barra"><i style="width:80%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Francisco Berenhauser" aria-label="Ver os 8 pedidos que citam Rua Francisco Berenhauser"><span class="nome-r">Rua Francisco Berenhauser</span><span class="qtd">8 pedidos</span><span class="barra"><i style="width:80%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Carlos Zimpel" aria-label="Ver os 7 pedidos que citam Rua Carlos Zimpel"><span class="nome-r">Rua Carlos Zimpel</span><span class="qtd">7 pedidos</span><span class="barra"><i style="width:70%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Maceió" aria-label="Ver os 7 pedidos que citam Rua Maceió"><span class="nome-r">Rua Maceió</span><span class="qtd">7 pedidos</span><span class="barra"><i style="width:70%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Paulo Klemann" aria-label="Ver os 7 pedidos que citam Rua Paulo Klemann"><span class="nome-r">Rua Paulo Klemann</span><span class="qtd">7 pedidos</span><span class="barra"><i style="width:70%"></i></span></button><button type="button" class="rank-row azul rua-btn" data-rua="Rua Bento Gonçalves" aria-label="Ver os 7 pedidos que citam Rua Bento Gonçalves"><span class="nome-r">Rua Bento Gonçalves</span><span class="qtd">7 pedidos</span><span class="barra"><i style="width:70%"></i></span></button></div>
     <div class="aviso-azul"><strong>Pedido repetido não prova que a Prefeitura ignorou:</strong> pode ser outro trecho da mesma rua, outro problema ou um problema que voltou depois de resolvido. E <strong>pedido não é obra feita</strong>: o status “Concluído” é o do sistema da Câmara — ele não informa se a Prefeitura executou o serviço. Leia os pedidos e tire sua conclusão.</div>
   </section>
 
@@ -572,6 +593,48 @@
     </dl>
   </section>
 
+  <section class="legal" aria-labelledby="legal-titulo">
+    <p class="kicker">Regras do site</p>
+    <h2 id="legal-titulo">Privacidade, termos de uso e cookies</h2>
+    <p>O Radar de Ijuí é uma página jornalística e independente de transparência: mostra dados públicos oficiais da Câmara Municipal de Ijuí, com a fonte e a data de cada número. Não vende nada, não tem cadastro, login, comentários nem publicidade. Os textos abaixo explicam, em português simples, o que acontece com os seus dados aqui e quais são as regras de uso. <span class="small">Atualizados em 18 de dezembro de 2026.</span></p>
+    <nav class="legal-nav" aria-label="Nesta seção">
+      <a href="#privacidade">Política de privacidade</a>
+      <a href="#termos">Termos de uso</a>
+      <a href="#cookies">Cookies</a>
+      <a href="#acessibilidade">Acessibilidade</a>
+    </nav>
+
+    <h3 id="privacidade">Política de privacidade</h3>
+    <p><strong>O que este site coleta de quem visita: nada, por conta própria.</strong> É uma página estática — os números já vêm prontos nela. As buscas e os filtros (por bairro, rua, vereador ou palavra) rodam só no seu aparelho: o que você digita não é enviado para nenhum servidor nem fica guardado. Não há conta para criar, nem lista de e-mails, nem ferramenta de audiência ou de publicidade medindo a sua visita.</p>
+    <ul>
+      <li><strong>Formulário “Achou um erro?”</strong> — é a única parte em que você pode enviar alguma coisa, e o envio é voluntário. O formulário é do Google (Google Forms) e <strong>só é carregado quando você toca no botão</strong>; antes disso, esta página não aciona o Google. Ao abrir e enviar, valem também as regras do Google para o serviço dele.</li>
+      <li><strong>Só o necessário:</strong> o formulário pede qual dado está errado e onde você conferiu. <strong>Nome e contato são opcionais</strong> — deixe apenas se quiser receber resposta. Não envie senhas, documentos nem dados de saúde ou de dinheiro, seus ou de outra pessoa.</li>
+      <li><strong>Para que o aviso é usado:</strong> só para conferir o dado apontado e, se for o caso, corrigir a página. As respostas são privadas, lidas apenas pelo responsável pelo site, não são publicadas, vendidas nem usadas para publicidade, e são apagadas quando não forem mais necessárias para tratar o aviso. Ao enviar, você concorda com esse uso.</li>
+      <li><strong>Seus direitos:</strong> você pode pedir, pelo próprio formulário, para saber o que enviou, corrigir ou apagar o seu aviso — escreva que o pedido é sobre os seus dados e deixe um contato para a resposta.</li>
+      <li><strong>Dados dos vereadores:</strong> nomes, partidos, presença, votos, subsídio, líquido e diárias são dados públicos oficiais de agentes públicos no exercício do mandato, publicados pela própria Câmara e reproduzidos aqui com fonte e data, para fins de transparência.</li>
+      <li><strong>Textos dos pedidos:</strong> as ementas reproduzem o texto oficial protocolado na Câmara, que cita ruas e bairros e, eventualmente, o nome de um morador ou de uma empresa. Se algum texto expuser dado pessoal de forma indevida, avise pelo formulário “Achou um erro?” para avaliação e eventual correção ou ocultação.</li>
+      <li><strong>Links para fora:</strong> os links para a Câmara, para o portal legislativo (Città), para o Radar PTlândia e para mapas levam a sites de terceiros, com regras próprias de privacidade. Como em qualquer site, o servidor que entrega esta página pode registrar dados técnicos de acesso (endereço IP, navegador, data e hora) para funcionamento e segurança; esses registros não são usados aqui para identificar nem acompanhar visitantes.</li>
+    </ul>
+
+    <h3 id="termos">Termos de uso</h3>
+    <ul>
+      <li><strong>Finalidade:</strong> informar. O Radar de Ijuí é um projeto independente, <strong>sem vínculo com a Câmara Municipal, com a Prefeitura ou com partidos</strong>, e não é um canal oficial: pedido de serviço, reclamação ou protocolo devem ir aos canais oficiais da Câmara e da Prefeitura. O formulário daqui serve só para avisar erro nos dados desta página.</li>
+      <li><strong>De onde vêm os números:</strong> de documentos oficiais públicos, sempre com link para conferência e data da consulta. A página é uma foto da data indicada: se a Câmara publicar relação mais nova, o número daqui só muda na atualização seguinte. A conferência final é sempre na fonte oficial.</li>
+      <li><strong>Estimativa é estimativa:</strong> quando um valor é projetado — como o contador de salário desde a posse — ele vem rotulado como estimativa, com a base explicada ao lado. Não apresente estimativa como valor oficial pago.</li>
+      <li><strong>Classificação tem regra — e pode errar:</strong> separar “homenagem” de “trabalho” e identificar bairro e rua citados seguem a regra descrita nesta página, igual para todos, mas a leitura de milhares de textos pode ter erro. Pedido de providência não é obra feita, e o status “Concluído” é o do sistema da Câmara, não prova de que a Prefeitura executou o serviço.</li>
+      <li><strong>Sem promessa de perfeição:</strong> os dados são conferidos na fonte antes de publicar, mas não há garantia de que estejam livres de erro ou sempre atualizados. Achou um erro? Avise pelo botão “Achou um erro?” — a correção entra na atualização seguinte, e é assim que a página melhora.</li>
+      <li><strong>Compartilhar e citar:</strong> pode compartilhar e citar os números, com crédito ao Radar de Ijuí e link para a página. Antes de republicar, confira na fonte oficial indicada e não recorte o número de um jeito que mude o sentido dele. Os documentos oficiais pertencem às fontes públicas que os publicaram; os textos e a organização desta página são do Radar de Ijuí.</li>
+      <li><strong>Imagens:</strong> esta página não usa fotos de terceiros. Os símbolos e ícones que aparecem aqui foram desenhados na própria página.</li>
+    </ul>
+
+    <h3 id="cookies">Cookies</h3>
+    <p><strong>Este site não usa cookies próprios</strong> — nem de audiência, nem de publicidade, nem para lembrar de você. Por isso não há banner pedindo aceite: não há o que aceitar nem recusar aqui. Se um dia alguma ferramenta desse tipo entrar, esta seção muda antes, e você terá a opção de recusar quando a lei exigir a sua escolha.</p>
+    <p>A exceção é o formulário “Achou um erro?”: quando você abre aquela janela, o Google Forms pode gravar cookies próprios do Google, pelas regras dele. Você pode bloquear ou apagar cookies nas configurações do seu navegador; bloquear os do Google pode fazer o formulário não carregar — nesse caso, o aviso de erro pode esperar, e o restante da página continua funcionando igual.</p>
+
+    <h3 id="acessibilidade">Acessibilidade</h3>
+    <p>A página foi feita para ser lida e usada por todo mundo: texto com contraste forte sobre o fundo, foco bem visível para quem navega pelo teclado, abas que funcionam com as setas do teclado, janela do formulário que fecha com a tecla Esc, títulos e rótulos nos campos de busca, e ícones apenas decorativos marcados como decorativos para leitores de tela. Não afirmamos conformidade total com nenhuma norma — se alguma parte não funcionar com o seu leitor de tela, teclado ou ampliação, avise pelo botão “Achou um erro?” contando o que travou, que a correção entra na fila.</p>
+  </section>
+
   <footer>
     <hr class="rule" />
     <div class="fonte">
@@ -591,6 +654,19 @@
   </footer>
   </div>
 </main>
+
+<footer class="rodape">
+  <div class="linha-rodape">
+    <p style="margin:0"><strong>Radar de Ijuí</strong> — projeto independente de transparência, sem vínculo com a Câmara Municipal de Ijuí. Dados de fontes oficiais públicas, com link de conferência em cada seção.</p>
+    <nav aria-label="Privacidade e termos">
+      <a href="#privacidade">Política de privacidade</a>
+      <a href="#termos">Termos de uso</a>
+      <a href="#cookies">Cookies</a>
+      <a href="#acessibilidade">Acessibilidade</a>
+    </nav>
+  </div>
+</footer>
+
 
 <script>
 (function(){
@@ -943,13 +1019,14 @@ window.__iniciarPedidos = function(){
   fBairro.addEventListener("change",reset);
   fAno.addEventListener("change",reset);
   mais.addEventListener("click",function(){mostrar+=30;render();});
+  var comportamento = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth";
   document.querySelectorAll(".chip-bairro").forEach(function(c){
     c.addEventListener("click",function(){fBairro.value=c.getAttribute("data-bairro");busca.value="";ruaExata="";reset();
-      document.getElementById("lista-pedidos").scrollIntoView({behavior:"smooth",block:"start"});});
+      document.getElementById("lista-pedidos").scrollIntoView({behavior:comportamento,block:"start"});});
   });
   document.querySelectorAll(".rua-btn").forEach(function(c){
     c.addEventListener("click",function(){ruaExata=c.getAttribute("data-rua");busca.value=ruaExata;fBairro.value="todos";fAno.value="todos";reset();
-      document.getElementById("bairro").scrollIntoView({behavior:"smooth",block:"start"});});
+      document.getElementById("bairro").scrollIntoView({behavior:comportamento,block:"start"});});
   });
   render();
 };
@@ -967,15 +1044,19 @@ window.__iniciarPedidos();
   // âncoras antigas apontam para a aba dona da seção
   var apelidos = { "bairro": "pedidos", "homenagem-vereador": "pedidos", "presenca-votos": "presenca-votos" };
 
-  function ativar(slug, rolar){
+  var movimentoReduzido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var comportamento = movimentoReduzido ? "auto" : "smooth";
+
+  function ativar(slug, rolar, hash){
     if (!paineis[slug]) slug = "inicio";
     abas.forEach(function(t){
       var ativa = t.getAttribute("data-aba") === slug;
       t.setAttribute("aria-selected", ativa ? "true" : "false");
+      t.tabIndex = ativa ? 0 : -1;
       paineis[t.getAttribute("data-aba")].hidden = !ativa;
     });
-    try { history.replaceState(null, "", "#" + slug); } catch (e) {}
-    if (rolar) window.scrollTo({ top: 0, behavior: "smooth" });
+    try { history.replaceState(null, "", "#" + (hash || slug)); } catch (e) {}
+    if (rolar) window.scrollTo({ top: 0, behavior: comportamento });
   }
 
   abas.forEach(function(t, i){
@@ -984,7 +1065,9 @@ window.__iniciarPedidos();
       var j = null;
       if (ev.key === "ArrowRight") j = (i + 1) % abas.length;
       if (ev.key === "ArrowLeft") j = (i - 1 + abas.length) % abas.length;
-      if (j !== null){ ev.preventDefault(); abas[j].focus(); ativar(abas[j].getAttribute("data-aba"), true); }
+      if (ev.key === "Home") j = 0;
+      if (ev.key === "End") j = abas.length - 1;
+      if (j !== null){ ev.preventDefault(); ativar(abas[j].getAttribute("data-aba"), true); abas[j].focus(); }
     });
   });
 
@@ -1002,16 +1085,18 @@ window.__iniciarPedidos();
         ev.preventDefault();
         var destino = document.getElementById(alvo);
         var rolarAteDestino = destino && !paineis[alvo];
-        ativar(slug, !rolarAteDestino);
-        if (rolarAteDestino) setTimeout(function(){ destino.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+        ativar(slug, !rolarAteDestino, alvo);
+        if (rolarAteDestino) setTimeout(function(){ destino.scrollIntoView({ behavior: comportamento, block: "start" }); }, 60);
       }
     });
   });
 
   var inicial = (location.hash || "").replace("#", "");
-  ativar(apelidos[inicial] || inicial || "inicio", false);
   var destinoInicial = inicial && !paineis[inicial] ? document.getElementById(inicial) : null;
-  if (destinoInicial) setTimeout(function(){ destinoInicial.scrollIntoView({ block: "start" }); }, 60);
+  var painelInicial = destinoInicial && destinoInicial.closest ? destinoInicial.closest(".panel") : null;
+  ativar(apelidos[inicial] || (paineis[inicial] ? inicial : null) ||
+         (painelInicial ? painelInicial.id.replace("panel-", "") : "inicio"), false, inicial || null);
+  if (destinoInicial && painelInicial) setTimeout(function(){ destinoInicial.scrollIntoView({ block: "start" }); }, 60);
 })();
 </script>
 
@@ -1026,10 +1111,24 @@ window.__iniciarPedidos();
     if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.getAttribute("data-src"));
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
+    dialog.focus();
   });
   if (fechar) fechar.addEventListener("click", function(){ dialog.close(); });
   dialog.addEventListener("click", function(ev){
     if (ev.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && typeof dialog.showModal !== "function") dialog.removeAttribute("open");
+  });
+  dialog.addEventListener("close", function(){ abrir.focus(); });
+})();
+</script>
+<script>
+(function(){
+  // Links que abrem em nova aba dizem isso no nome acessível.
+  document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+    var texto = (a.textContent || "").replace(/\s+/g, " ").trim();
+    if (texto && !a.getAttribute("aria-label")) a.setAttribute("aria-label", texto + " (abre em nova aba)");
   });
 })();
 </script>
