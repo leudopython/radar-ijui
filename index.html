@@ -12,30 +12,36 @@
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   main{max-width:920px;margin:0 auto;padding:28px 18px 56px}
-  h1{font-size:clamp(44px,11vw,76px);line-height:.95;margin:6px 0 14px;letter-spacing:-.03em;font-weight:900;text-transform:uppercase}
+  h1{font-size:clamp(54px,14.5vw,104px);line-height:.92;margin:10px 0 18px;letter-spacing:-.035em;font-weight:900;text-transform:uppercase}
   h1 .ijui{color:var(--red)}
+  .marca-linha{display:flex;align-items:center;gap:.14em}
+  .marca-linha svg{width:.88em;height:.88em;flex:0 0 auto}
   h2{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
   h3{font-size:18px;margin:0 0 6px}
   p{margin:0 0 12px}
   a{color:var(--blue);text-underline-offset:2px}
   .kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-  .lede{font-size:20px;max-width:36em}
+  .lede{font-size:clamp(22px,5.6vw,30px);line-height:1.35;max-width:26em;margin-bottom:6px}
   .small{font-size:14.5px;color:var(--muted)}
   section{margin-top:46px}
   .pill{display:inline-block;background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700}
   .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px}
-  .hero-num{background:var(--dark);color:#fff;border-radius:18px;padding:20px;margin:22px 0 12px}
-  .hero-num .rotulo{font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#f3b7c0}
-  .hero-num b{display:block;font-size:clamp(38px,8vw,58px);line-height:1.05;letter-spacing:-.02em;margin:6px 0}
-  .hero-num p{margin:0;color:#d7dee6;font-size:15px}
+  .hero-num{background:var(--dark);color:#fff;border-radius:24px;padding:clamp(20px,5vw,30px);margin:24px 0 14px}
+  .hero-num .rotulo{display:block;font-size:13.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#f3b7c0;line-height:1.45}
+  .hero-num b{display:block;font-size:clamp(33px,9vw,66px);line-height:1.08;letter-spacing:-.03em;margin:8px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hero-num p{margin:0;color:#d7dee6;font-size:15.5px}
+  .hero-num p strong{color:#fff}
   .hero-num a{color:#fff}
-  .hero-num .segunda{border-top:1px solid rgba(255,255,255,.18);margin-top:18px;padding-top:16px}
-  .nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media(min-width:700px){.nums{grid-template-columns:repeat(4,1fr)}}
-  .num{background:var(--soft);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);display:block;min-height:44px}
-  .num b{display:block;font-size:32px;line-height:1}
+  .hero-sub{display:grid;grid-template-columns:1fr;gap:20px;border-top:1px solid rgba(255,255,255,.18);margin-top:22px;padding-top:20px}
+  @media(min-width:700px){.hero-sub{grid-template-columns:1fr 1fr}}
+  .hero-num .sub-valor{font-size:clamp(27px,6vw,36px);margin:5px 0}
+  .nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .num{background:var(--soft);border-radius:18px;padding:clamp(16px,4vw,24px);text-decoration:none;color:var(--ink);display:block;min-height:44px}
+  .num b{display:block;font-size:clamp(38px,9.5vw,58px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .num.blue b{color:var(--blue)} .num.red b{color:var(--red)} .num.green b{color:var(--green)}
-  .num span{display:block;margin-top:6px;font-size:14.5px;line-height:1.35}
+  .num span{display:block;margin-top:8px;font-size:16px;line-height:1.35;color:var(--muted)}
+  .num:hover span{text-decoration:underline;text-underline-offset:3px}
+  .num:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .aviso{background:var(--amber-soft);border-radius:14px;padding:15px 17px;margin-top:14px}
   .aviso-azul{background:var(--blue-soft);border-radius:14px;padding:15px 17px;margin-top:14px}
   label{display:block;font-weight:700;margin-bottom:6px}
@@ -228,29 +234,35 @@
 
   <div class="panel" role="tabpanel" id="panel-inicio" aria-labelledby="tab-inicio">
 
-  <span class="pill"><i></i>Atualizado em 17 de dezembro de 2026 · dados conferidos na fonte oficial</span>
-  <h1>Radar<br><span class="ijui">Ijuí</span></h1>
-  <p class="lede"><strong>Raio-X da Câmara de Ijuí-RS.</strong> Quem são os vereadores da 19ª Legislatura (2025 a 2028), o que eles pediram pelo seu bairro, quem esteve presente nas sessões e como votou nas votações nominais, quanto cada um ganha de subsídio e quanto foi gasto com diárias e ressarcimentos em 2026 — só com número e documento que dá para conferir na fonte oficial.</p>
-  <p class="small">Sem nota e sem opinião. Inspirado no <a href="https://radarptlandia.org/" target="_blank" rel="noopener">Radar PTlândia</a>, de Hortolândia-SP, que cedeu o roteiro “Como criar o Radar da sua cidade”. Aqui a cidade é Ijuí. Os pedidos e as proposições de 2025–2026 foram baixados em 13/12/2026 do relatório oficial da consulta pública do portal legislativo (Città); a presença e os votos nominais foram atualizados em 17/12/2026 a partir dos PDFs oficiais de Presenças e Atas das sessões plenárias ordinárias — com as ressalvas ditas com todas as letras, junto aos números.</p>
+  <h1><span class="marca-linha"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="42" fill="none" stroke="#14181d" stroke-width="7"/><circle cx="50" cy="50" r="25" fill="none" stroke="#b9c4d1" stroke-width="5"/><path d="M50 50 L79 24" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#c8102e"/><circle cx="67" cy="64" r="5" fill="#14181d"/></svg><span>Radar</span></span><span class="marca-linha">de&nbsp;<span class="ijui">Ijuí</span></span></h1>
+  <p class="lede"><strong>Raio-X de Ijuí-RS.</strong> O que cada vereador fez desde a posse, contado com dados oficiais.</p>
 
   <div class="hero-num">
-    <span class="rotulo">Diárias e ressarcimentos dos vereadores — total de 2026</span>
-    <b>R$ 52.480,95</b>
-    <p>Soma de todas as linhas da <a href="https://www.camaraijui.rs.gov.br/conta-publica/download/1267/" target="_blank" rel="noopener">relação oficial “Diárias e ou Ressarcimento de Despesas – Vereadores – 2026”</a>, consultada em 12/12/2026, com lançamentos até a resolução de 07/12/2026. O detalhe por vereador está na aba Salário e diárias.</p>
-    <div class="segunda">
-      <span class="rotulo">Salários dos vereadores — folha de novembro/2026</span>
-      <b>R$ 218.190,00</b>
-      <p>Soma dos subsídios brutos na <a href="https://www.camaraijui.rs.gov.br/conta-publica/download/1368/" target="_blank" rel="noopener">folha mensal de novembro/2026</a>; o líquido somado é de R$ 122.563,17. É o valor de <strong>um mês</strong>, não do ano — por isso fica em linha separada, sem somar com as diárias acima. O detalhe por vereador está na aba Salário e diárias.</p>
+    <span class="rotulo">Salário pago aos 17 vereadores desde a posse · estimativa</span>
+    <b id="contador-salario">R$ 5.135.270,66</b>
+    <p><strong>e subindo agora</strong> · estimativa transparente: folha bruta de R$ 218.190,00 por mês — a de novembro/2026, com o presidente a R$ 18.702 e os outros 16 vereadores a R$ 12.468 — projetada desde 1º de janeiro de 2025. Não é a soma das folhas pagas, porque nem todas as folhas de 2025–2026 estão conferidas aqui; o valor conferido de um mês é o de novembro/2026, logo abaixo.</p>
+    <div class="hero-sub">
+      <div>
+        <span class="rotulo">Diárias e ressarcimentos dos vereadores — total de 2026</span>
+        <b class="sub-valor">R$ 52.480,95</b>
+        <p>Soma de todas as linhas da <a href="https://www.camaraijui.rs.gov.br/conta-publica/download/1267/" target="_blank" rel="noopener">relação oficial “Diárias e ou Ressarcimento de Despesas – Vereadores – 2026”</a>, consultada em 12/12/2026, com lançamentos até a resolução de 07/12/2026. O detalhe por vereador está na aba Salário e diárias.</p>
+      </div>
+      <div>
+        <span class="rotulo">Salários dos vereadores — folha de novembro/2026</span>
+        <b class="sub-valor">R$ 218.190,00</b>
+        <p>Soma dos subsídios brutos na <a href="https://www.camaraijui.rs.gov.br/conta-publica/download/1368/" target="_blank" rel="noopener">folha mensal de novembro/2026</a>; o líquido somado é de R$ 122.563,17. É o valor de <strong>um mês</strong>, não do ano — por isso fica em linha separada, sem somar com as diárias ao lado. O detalhe por vereador está na aba Salário e diárias.</p>
+      </div>
     </div>
   </div>
 
   <div class="nums">
-    <a class="num" href="https://www.ijui.rs.leg.br/pagina/6/historico-da-camara" target="_blank" rel="noopener"><b>17</b><span>cadeiras na Câmara</span></a>
-    <a class="num blue" href="https://www.camaraijui.rs.gov.br/conta-publica/download/1368/" target="_blank" rel="noopener"><b>R$ 12.468</b><span>subsídio bruto mensal do vereador — folha de novembro/2026</span></a>
-    <a class="num red" href="#bairro"><b>2.061</b><span>pedidos de providência em 2025–2026 — busque pelo seu bairro ou rua</span></a>
-    <a class="num green" href="#presenca-votos"><b>90</b><span>sessões ordinárias somadas em 2025–2026 — presença e votos por vereador</span></a>
+    <a class="num" href="#grupos-titulo"><b>6.666</b><span>propostas até agora (2025–2026)</span></a>
+    <a class="num blue" href="#bairro"><b>2.061</b><span>pedidos nos bairros até agora (2025–2026)</span></a>
+    <a class="num red" href="#homenagem-vereador"><b>751</b><span>homenagens até agora (2025–2026)</span></a>
+    <a class="num green" href="#homenagem-vereador"><b>592</b><span>projetos de lei ordinária até agora (2025–2026)</span></a>
   </div>
-  <p class="small" style="margin-top:10px">Toque num número para abrir a fonte oficial dele ou abrir a aba correspondente desta página.</p>
+  <p style="margin:16px 0 10px"><span class="pill"><i></i>Atualizado em 17 de dezembro de 2026 · dados conferidos na fonte oficial</span></p>
+  <p class="small">Toque num número para ver o detalhe dele nesta página. Sem nota e sem opinião. Inspirado no <a href="https://radarptlandia.org/" target="_blank" rel="noopener">Radar PTlândia</a>, de Hortolândia-SP, que cedeu o roteiro “Como criar o Radar da sua cidade”. Aqui a cidade é Ijuí. Os pedidos e as proposições de 2025–2026 foram baixados em 13/12/2026 do relatório oficial da consulta pública do portal legislativo (Città); a presença e os votos nominais foram atualizados em 17/12/2026 a partir dos PDFs oficiais de Presenças e Atas das sessões plenárias ordinárias — com as ressalvas ditas com todas as letras, junto aos números.</p>
 
   <section aria-labelledby="grupos-titulo">
     <p class="kicker">O trabalho da Câmara</p>
@@ -1019,6 +1031,23 @@ window.__iniciarPedidos();
   dialog.addEventListener("click", function(ev){
     if (ev.target === dialog) dialog.close();
   });
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById("contador-salario");
+  if (!el) return;
+  /* Estimativa: folha bruta de novembro/2026 (R$ 218.190,00/mês)
+     projetada desde a posse, em 1º de janeiro de 2025 (horário de Brasília). */
+  var inicio = Date.parse("2025-01-01T00:00:00-03:00");
+  var porMs = 218190 / (365.25 / 12 * 24 * 60 * 60 * 1000);
+  var fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  function atualizar(){
+    el.textContent = fmt.format(Math.max(0, Date.now() - inicio) * porMs);
+  }
+  atualizar();
+  var reduzido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setInterval(atualizar, reduzido ? 1000 : 250);
 })();
 </script>
 </body>
